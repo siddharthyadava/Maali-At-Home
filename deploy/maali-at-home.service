@@ -1,0 +1,21 @@
+[Unit]
+Description=Maali At Home Next.js application
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=maali
+Group=maali
+WorkingDirectory=/var/www/maali-at-home
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/maali-at-home.env
+ExecStart=/usr/bin/npm start -- --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

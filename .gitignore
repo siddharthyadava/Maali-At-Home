@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+
+# Next.js
+/.next
+/out
+
+# local environment
+.env
+.env.local
+.env.*.local
+
+# generated Prisma client
+/generated/prisma
+
+# local uploads and runtime data
+/storage
+
+# logs and OS files
+*.log
+.DS_Store
+
+# editor
+.idea
+.vscode

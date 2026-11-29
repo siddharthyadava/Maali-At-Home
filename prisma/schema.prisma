@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BookingStatus {
+  NEW
+  CONTACTED
+  SITE_VISIT_SCHEDULED
+  QUOTED
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum ProjectStatus {
+  CONCEPT
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  eyebrow     String?
+  excerpt     String
+  description String
+  imageUrl    String?
+  features    String[]
+  process     Json?
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model Project {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  summary      String
+  story        String?
+  location     String?
+  serviceType  String
+  completedAt  DateTime?
+  heroImage    String
+  beforeImage  String?
+  afterImage   String?
+  galleryUrls  String[]
+  status       ProjectStatus @default(CONCEPT)
+  published    Boolean       @default(false)
+  featured     Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  testimonials Testimonial[]
+}
+
+model Testimonial {
+  id           String   @id @default(cuid())
+  customerName String
+  location     String?
+  serviceName  String?
+  quote        String
+  rating       Int      @default(5)
+  photoUrl     String?
+  videoUrl     String?
+  consented    Boolean  @default(false)
+  published    Boolean  @default(false)
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  reference     String        @unique
+  name          String
+  phone         String
+  email         String?
+  city          String
+  pincode       String?
+  spaceType     String
+  serviceSlug   String
+  preferredDate DateTime?
+  budget        String?
+  message       String?
+  photoUrls     String[]
+  status        BookingStatus @default(NEW)
+  adminNotes    String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  serviceId String?
+  service   Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String?
+  email     String
+  subject   String?
+  message   String
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model MediaAsset {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  publicUrl    String
+  altText      String?
+  createdAt    DateTime @default(now())
+}
