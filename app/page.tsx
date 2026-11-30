@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Play, Sprout } from "lucide-react";
 import { Eyebrow } from "@/components/eyebrow";
 import { CtaSection } from "@/components/cta-section";
 import { getFeaturedProject } from "@/lib/public-data";
@@ -12,7 +13,46 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="home-hero">
+      <section className="mobile-home-hero" aria-label="Maali At Home garden design services">
+        <Image
+          className="mobile-home-hero-image"
+          src="/images/terrace-hero.png"
+          alt="A sunlit balcony with layered plants, warm wood seating and city views"
+          fill
+          loading="eager"
+          sizes="(max-width: 640px) 100vw, 0px"
+        />
+        <div className="mobile-home-hero-overlay" aria-hidden="true" />
+
+        <p className="mobile-hero-availability"><span aria-hidden="true" /> Now taking garden projects</p>
+
+        <div className="mobile-hero-feature">
+          <Sprout size={19} strokeWidth={1.6} aria-hidden="true" />
+          <span><strong>Your space, made greener</strong><small>Design · Setup · Care</small></span>
+        </div>
+
+        <div className="mobile-hero-content">
+          <p className="mobile-hero-kicker">Balconies · Terraces · Garden care</p>
+          <h1>Your own little<br />world of <em>green.</em></h1>
+          <p className="mobile-hero-copy">We design, build and care for beautiful gardens that feel completely at home.</p>
+          <div className="mobile-hero-actions">
+            <Link className="mobile-hero-primary" href="/book">
+              <span>Plan my garden<small>Free home consultation</small></span>
+              <Sprout size={20} strokeWidth={1.6} aria-hidden="true" />
+            </Link>
+            <Link className="mobile-hero-secondary" href="/our-work">
+              <span aria-hidden="true"><Play size={12} fill="currentColor" /></span>
+              See our transformations
+            </Link>
+          </div>
+        </div>
+
+        <div className="mobile-hero-services" aria-label="Our process">
+          <span>Design</span><span>Setup</span><span>Care</span>
+        </div>
+      </section>
+
+      <section className="home-hero desktop-home-hero">
         <div className="home-hero-copy">
           <Eyebrow>Your outdoor, reimagined</Eyebrow>
           <h1>
