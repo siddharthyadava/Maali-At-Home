@@ -4,13 +4,21 @@ import { Sprout } from "lucide-react";
 import { Eyebrow } from "@/components/eyebrow";
 import { CtaSection } from "@/components/cta-section";
 import { MobileServiceCarousel } from "@/components/mobile-service-carousel";
-import { getFeaturedProject } from "@/lib/public-data";
-import { projects, services } from "@/lib/site-content";
+import { getFeaturedProject, getFeaturedTestimonials, getPublishedServices } from "@/lib/public-data";
+import { projects } from "@/lib/site-content";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const featured = (await getFeaturedProject()) ?? projects[0];
+  const [savedFeaturedProject, featuredTestimonials, publicServices] = await Promise.all([
+    getFeaturedProject(),
+    getFeaturedTestimonials(),
+    getPublishedServices(),
+  ]);
+  const featured = savedFeaturedProject ?? projects[0];
+  const featuredServices = publicServices.some((service) => service.featured)
+    ? publicServices.filter((service) => service.featured)
+    : publicServices;
 
   return (
     <>
@@ -95,7 +103,7 @@ export default async function HomePage() {
             <p>From the first conversation to the final leaf, we make home gardening feel considered and manageable.</p>
           </div>
           <div className="service-preview-list">
-            {services.slice(0, 4).map((service) => {
+            {featuredServices.slice(0, 4).map((service) => {
               const Icon = service.icon;
               return (
                 <Link className="service-preview-row" href={`/services/${service.slug}`} key={service.slug}>
@@ -109,7 +117,7 @@ export default async function HomePage() {
               );
             })}
           </div>
-          <MobileServiceCarousel />
+          <MobileServiceCarousel items={featuredServices.slice(0, 4).map(({ slug, title, excerpt, image }) => ({ slug, title, excerpt, image }))} />
           <Link className="button button-ghost service-all-button" href="/services">Explore all services</Link>
         </div>
       </section>
@@ -149,6 +157,27 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {featuredTestimonials.length ? (
+        <section className="section home-testimonials">
+          <div className="shell">
+            <div className="section-heading">
+              <div><Eyebrow>Shared by our customers</Eyebrow><h2>Kind words from <em>greener homes.</em></h2></div>
+              <Link className="text-link" href="/testimonials">See all stories</Link>
+            </div>
+            <div className="testimonial-grid">
+              {featuredTestimonials.map((item) => (
+                <article className="testimonial-card" key={item.id}>
+                  {item.photoUrl ? <div className="testimonial-photo"><Image src={item.photoUrl} alt={`Garden shared by ${item.customerName}`} fill sizes="(max-width: 700px) 100vw, 33vw" /></div> : null}
+                  <span className="testimonial-rating" aria-label={`${item.rating} out of 5 stars`}>{"★".repeat(item.rating)}</span>
+                  <blockquote>“{item.quote}”</blockquote>
+                  <p><strong>{item.customerName}</strong>{item.location ? <span>{item.location}</span> : null}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section section-muted story-teaser">
         <div className="shell story-teaser-grid">

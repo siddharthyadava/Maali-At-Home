@@ -46,6 +46,7 @@ model Service {
   features    String[]
   process     Json?
   published   Boolean  @default(true)
+  featured    Boolean  @default(false)
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -69,6 +70,7 @@ model Project {
   status       ProjectStatus @default(CONCEPT)
   published    Boolean       @default(false)
   featured     Boolean       @default(false)
+  sortOrder    Int           @default(0)
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
@@ -87,6 +89,7 @@ model Testimonial {
   consented    Boolean  @default(false)
   published    Boolean  @default(false)
   featured     Boolean  @default(false)
+  sortOrder    Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -125,7 +128,20 @@ model ContactMessage {
   subject   String?
   message   String
   resolved  Boolean  @default(false)
+  readAt    DateTime?
   createdAt DateTime @default(now())
+}
+
+model SiteSetting {
+  id           String   @id @default("main")
+  email        String
+  phone        String
+  whatsapp     String
+  address      String?
+  instagramUrl String?
+  facebookUrl  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 model MediaAsset {

@@ -3,11 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { services } from "@/lib/site-content";
+import { services as defaultServices } from "@/lib/site-content";
 
-const mobileServices = services.slice(0, 4);
+export type MobileServiceItem = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  image: string;
+};
 
-export function MobileServiceCarousel() {
+const serviceIcons = new Map(defaultServices.map((service) => [service.slug, service.icon]));
+
+export function MobileServiceCarousel({ items }: { items: MobileServiceItem[] }) {
+  const mobileServices = items.slice(0, 4);
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -45,14 +53,14 @@ export function MobileServiceCarousel() {
         tabIndex={0}
       >
         {mobileServices.map((service) => {
-          const Icon = service.icon;
+          const Icon = serviceIcons.get(service.slug);
 
           return (
             <article className="mobile-service-card" key={service.slug}>
               <div className="mobile-service-card-media">
                 <Image src={service.image} alt="" fill sizes="(max-width: 640px) 78vw, 0px" />
                 <span className="mobile-service-card-icon" aria-hidden="true">
-                  <Icon size={24} strokeWidth={1.45} />
+                  {Icon ? <Icon size={24} strokeWidth={1.45} /> : null}
                 </span>
               </div>
               <div className="mobile-service-card-copy">

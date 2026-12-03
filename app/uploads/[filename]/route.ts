@@ -5,7 +5,16 @@ import { getUploadDirectory, safeUploadFilename } from "@/lib/uploads";
 
 export const runtime = "nodejs";
 
-const contentTypes: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif" };
+const contentTypes: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+  avif: "image/avif",
+  mp4: "video/mp4",
+  webm: "video/webm",
+  mov: "video/quicktime",
+};
 
 export async function GET(_request: Request, { params }: { params: Promise<{ filename: string }> }) {
   const filename = safeUploadFilename((await params).filename);

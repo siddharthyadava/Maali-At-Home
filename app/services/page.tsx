@@ -4,14 +4,16 @@ import Link from "next/link";
 import { CtaSection } from "@/components/cta-section";
 import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
-import { faqs, services } from "@/lib/site-content";
+import { getPublishedServices } from "@/lib/public-data";
+import { faqs } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Home Gardening Services",
   description: "Explore balcony, terrace, indoor plant, vertical garden, kitchen garden and maintenance services.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getPublishedServices();
   return (
     <>
       <PageHero

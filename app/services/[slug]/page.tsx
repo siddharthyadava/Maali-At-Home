@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaSection } from "@/components/cta-section";
 import { Eyebrow } from "@/components/eyebrow";
-import { getService, services } from "@/lib/site-content";
+import { getPublishedService } from "@/lib/public-data";
+import { services } from "@/lib/site-content";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -12,14 +13,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getService(slug);
+  const service = await getPublishedService(slug);
   if (!service) return {};
   return { title: service.title, description: service.excerpt };
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = getService(slug);
+  const service = await getPublishedService(slug);
   if (!service) notFound();
   const Icon = service.icon;
 

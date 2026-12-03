@@ -24,7 +24,8 @@ export default async function TestimonialsPage() {
                   <span className="testimonial-rating" aria-label={`${item.rating} out of 5 stars`}>{"★".repeat(item.rating)}</span>
                   <blockquote>“{item.quote}”</blockquote>
                   <p><strong>{item.customerName}</strong>{item.location ? <span>{item.location}</span> : null}{item.serviceName ? <span>{item.serviceName}</span> : null}</p>
-                  {item.videoUrl ? <a className="text-link" href={item.videoUrl} target="_blank" rel="noreferrer">Watch customer video</a> : null}
+                  {item.videoUrl?.startsWith("/uploads/") ? <video className="testimonial-video" controls preload="metadata" src={item.videoUrl} /> : null}
+                  {item.videoUrl && !item.videoUrl.startsWith("/uploads/") ? <a className="text-link" href={item.videoUrl} target="_blank" rel="noreferrer">Watch customer video</a> : null}
                   {item.project ? <Link className="text-link" href={`/our-work/${item.project.slug}`}>View related project</Link> : null}
                 </article>
               ))}
