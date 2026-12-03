@@ -16,7 +16,7 @@ export default function AboutPage() {
   ];
   return (
     <>
-      <PageHero eyebrow="A softer kind of outside" title="Rooted in" accent="the everyday." copy="Maali At Home is built around a simple idea: even a little green can change how home feels." image="/images/terrace-project.png" />
+      <PageHero eyebrow="A softer kind of outside" title="Rooted in" accent="the everyday." copy="Maali At Home is built around a simple idea: even a little green can change how home feels." image="/images/about/design-process.webp" />
       <section className="section about-story">
         <div className="shell about-story-grid">
           <div><Eyebrow>Why Maali At Home</Eyebrow><h2>Design that begins with <em>real life.</em></h2></div>
@@ -28,7 +28,7 @@ export default function AboutPage() {
           <div className="principle-grid">{principles.map(({ icon: Icon, title, copy }) => <article key={title}><Icon size={29} strokeWidth={1.3} /><h3>{title}</h3><p>{copy}</p></article>)}</div>
         </div>
       </section>
-      <section className="about-image-band"><Image src="/images/terrace-hero.png" alt="A plant-filled balcony designed for daily living" fill sizes="100vw" /></section>
+      <section className="about-image-band"><Image src="/images/about/everyday-balcony.webp" alt="A quiet, lived-in balcony garden seen from inside the home" fill sizes="100vw" /></section>
       <CtaSection eyebrow="It starts with your space" title="Tell us what home could feel like outside." />
     </>
   );

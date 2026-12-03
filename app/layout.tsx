@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/images/terrace-hero.png"],
+    images: ["/images/terrace-hero.webp"],
   },
 };
 

@@ -19,7 +19,7 @@ export default function ServicesPage() {
         title="Outside is your"
         accent="new favourite room."
         copy="From a balcony that needs a little love to a terrace ready for a full rethink, we make outdoor living feel more like you."
-        image="/images/terrace-hero.png"
+        image="/images/services/services-overview.webp"
       />
       <section className="section">
         <div className="shell">

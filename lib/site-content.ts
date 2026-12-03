@@ -34,7 +34,7 @@ export const services: ServiceContent[] = [
       "Turn even a compact balcony into a green pocket of calm, designed for your light and routine.",
     description:
       "We layer plants, planters, seating and lighting to make your balcony feel like a natural extension of home. Every choice is made around the direction of light, available space and the time you want to spend caring for it.",
-    image: "/images/terrace-hero.png",
+    image: "/images/services/balcony-gardens.webp",
     icon: Flower2,
     idealFor: "Apartment balconies, compact sit-outs and window-side green corners",
     features: [
@@ -59,7 +59,7 @@ export const services: ServiceContent[] = [
       "Create considered zones for lounging, dining, growing and gathering on your terrace.",
     description:
       "A terrace can become the most lived-in room at home. We plan circulation, shade, planting, lighting and seating so the space works on an ordinary morning as beautifully as it does when friends come over.",
-    image: "/images/terrace-project.png",
+    image: "/images/services/terrace-makeovers.webp",
     icon: Sun,
     idealFor: "Rooftops, open terraces and larger outdoor areas",
     features: [
@@ -84,7 +84,7 @@ export const services: ServiceContent[] = [
       "Find the right plants, pots and placements for the light and rhythm of every room.",
     description:
       "We bring greenery inside without making care feel like another chore. From a single statement plant to a complete indoor edit, we choose varieties and placements that suit your home.",
-    image: "/images/terrace-hero.png",
+    image: "/images/services/indoor-plant-styling.webp",
     icon: Sprout,
     idealFor: "Living rooms, home offices, entryways and low-maintenance homes",
     features: [
@@ -109,7 +109,7 @@ export const services: ServiceContent[] = [
       "Use an empty wall to create a lush focal point without giving up valuable floor space.",
     description:
       "Vertical planting is especially useful where floor area is limited. We plan the support system, plant palette, irrigation needs and ongoing access so the installation remains practical after launch day.",
-    image: "/images/terrace-project.png",
+    image: "/images/services/vertical-gardens.webp",
     icon: PanelsTopLeft,
     idealFor: "Balcony walls, terrace boundaries, courtyards and small commercial spaces",
     features: [
@@ -134,7 +134,7 @@ export const services: ServiceContent[] = [
       "Grow useful herbs and seasonal edibles in a setup that fits your available sunlight.",
     description:
       "We make home-growing approachable with the right containers, soil mix and seasonal planting plan. The result is a productive little garden that is easy to understand and maintain.",
-    image: "/images/terrace-hero.png",
+    image: "/images/services/kitchen-herb-gardens.webp",
     icon: Leaf,
     idealFor: "Sunny balconies, terraces, utility spaces and family gardening",
     features: [
@@ -159,7 +159,7 @@ export const services: ServiceContent[] = [
       "Regular visits, seasonal refreshes and plant-health support for an existing green space.",
     description:
       "Gardens change with the weather and with everyday life. Our care visits cover pruning, feeding, cleaning, pest checks and small replacements to keep the space healthy and enjoyable.",
-    image: "/images/terrace-project.png",
+    image: "/images/services/garden-care-maintenance.webp",
     icon: Trees,
     idealFor: "Existing balconies, terraces, indoor plant collections and completed projects",
     features: [
@@ -197,8 +197,8 @@ export const projects: ProjectContent[] = [
     summary: "Layered greens, easy seating and room for one more cup of chai.",
     description:
       "A concept for a city terrace that needs to work quietly through the week and open up when people gather. The planting creates privacy without closing off the skyline, while natural textures keep the space warm after sunset.",
-    image: "/images/terrace-project.png",
-    secondaryImage: "/images/terrace-hero.png",
+    image: "/images/projects/everyday-escape.webp",
+    secondaryImage: "/images/terrace-project.webp",
     details: [
       { label: "Status", value: "Illustrative design concept" },
       { label: "Best suited to", value: "Medium and large terraces" },
@@ -213,8 +213,8 @@ export const projects: ProjectContent[] = [
     summary: "A compact balcony made softer with the right plants and a place to pause.",
     description:
       "This compact balcony concept uses vertical layers, a narrow bench and low-maintenance plants to create a sense of depth. Every element earns its place, leaving enough room to move and enjoy the view.",
-    image: "/images/terrace-hero.png",
-    secondaryImage: "/images/terrace-project.png",
+    image: "/images/projects/little-city-green.webp",
+    secondaryImage: "/images/terrace-hero.webp",
     details: [
       { label: "Status", value: "Illustrative design concept" },
       { label: "Best suited to", value: "Apartment balconies" },
